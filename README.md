@@ -1,6 +1,6 @@
 # Tracking memory during PyTorch training
 
-I tracked training time, memory use and utilisation across two NVIDIA Tesla T4 graphics processing units (GPUs) in PyTorch. Each epoch took 7.52 seconds on average.
+I built a PyTorch training pipeline with automatic checkpointing, early stopping and learning rate scheduling. I tracked memory use and utilisation on two NVIDIA Tesla T4 GPUs after each epoch.
 
 [View the project on my website](https://www.kshitijdesai.com/projects/pytorch-training)
 
@@ -10,7 +10,7 @@ I used synthetic inputs and random labels to test how PyTorch DataParallel distr
 
 ## Results
 
-Early stopping ended the run after six epochs in 45.35 seconds. The final readings showed different memory use across the two devices.
+Early stopping ended the run after six epochs in 45.35 seconds. At the final reading, active tensors occupied 211 MB on the first GPU and 16 MB on the second. These measurements show how memory was distributed across devices. They do not measure training speedup.
 
 | Device | Allocated memory | Reserved memory | Utilisation |
 | --- | ---: | ---: | ---: |
